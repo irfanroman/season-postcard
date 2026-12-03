@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b25"><title>Empat Musim — tempat kecil untuk singgah</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+  <main class="page">
+    <header class="top"><a class="brand" href="#">✳ <span>SEASONAL<br>POSTCARD</span></a><span class="location">A QUIET PLACE, SOMEWHERE</span><button class="sound" id="fullscreen" type="button">⛶ <span>LAYAR PENUH</span></button><button class="sound" id="sound" aria-expanded="false" aria-controls="music-drawer" aria-label="Buka panel music" title="Buka panel music">♫ <span>MUSIC</span></button></header>
+    <section class="hero" aria-label="Pemandangan pixel art empat musim">
+      <canvas id="landscape" width="400" height="308" aria-label="Danau kecil dengan pohon dan ayunan dalam suasana musim panas"></canvas>
+      <div class="scene-title">
+        <h1 id="headline">Dunia melambat sebentar.</h1>
+        <p id="description">Salju turun pelan. Seorang anak berayun di tepi danau.</p>
+      </div>
+      <button id="wind" class="wind-control" type="button" aria-pressed="false">~ Aktifkan angin</button>
+      <div class="caption"><span class="live-dot"></span><span id="scene-caption">angin pelan di tepi danau</span><span class="caption-time" id="clock">16:24</span></div>
+      <div class="scene-stamp"><span id="stamp-icon">☀</span><span id="stamp-weather">22° · CERAH</span></div>
+    </section>
+    <section class="content">
+      <button class="season-toggle pixel-button" id="season-toggle" type="button" aria-expanded="false">☼ MUSIM</button>
+      <nav class="seasons" aria-label="Pilih musim">
+        <button class="season active" data-season="summer"><span class="season-icon">☀</span><span class="season-name">Panas</span><span class="season-en">SUMMER</span><span class="swatch"></span></button>
+        <button class="season" data-season="autumn"><span class="season-icon">✳</span><span class="season-name">Gugur</span><span class="season-en">AUTUMN</span><span class="swatch"></span></button>
+        <button class="season" data-season="spring"><span class="season-icon">✿</span><span class="season-name">Semi</span><span class="season-en">SPRING</span><span class="swatch"></span></button>
+        <button class="season" data-season="winter"><span class="season-icon">❄</span><span class="season-name">Dingin</span><span class="season-en">WINTER</span><span class="swatch"></span></button>
+      </nav>
+      <label class="mobile-season-picker">
+        <span>GANTI MUSIM</span>
+        <select id="mobile-season" aria-label="Pilih musim">
+          <option value="summer">☀ Panas</option>
+          <option value="autumn">✳ Gugur</option>
+          <option value="spring">✿ Semi</option>
+          <option value="winter" selected>❄ Dingin</option>
+        </select>
+      </label>
+      <div id="music-drawer" hidden>
+      <button id="close-music" class="pixel-button" type="button">Tutup ×</button>
+      <section class="track" aria-label="Lagu musim ini"><div class="vinyl" id="vinyl"><span>♪</span></div><div class="track-info"><p class="eyebrow">LAGU UNTUK MUSIM INI</p><strong id="song-title">Sunset Lover</strong><span id="song-artist">Petit Biscuit · 2015</span></div><a class="listen" id="listen" href="https://open.spotify.com/search/Sunset%20Lover%20Petit%20Biscuit" target="_blank" rel="noreferrer">MUSIC <span>↗</span></a></section>
+      <section class="spotify-panel" id="music" aria-label="Pemutar Spotify">
+        <iframe id="spotify-player" title="Pemutar Spotify untuk musim dingin" width="100%" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <p class="music-hint">Tekan Play di pemutar. Akses lagu penuh atau cuplikan mengikuti akun dan browser Spotify.</p>
+      </section>
+      <form id="song-form">
+        <label for="song-url">Ganti lagu musim <span id="edit-season">Dingin</span></label>
+        <input id="song-url" type="text" placeholder="Tempel tautan lagu Spotify" autocomplete="off" required>
+        <div class="song-actions"><button class="pixel-button" type="submit">Simpan lagu</button><button class="pixel-button" id="reset-song" type="button">Lagu bawaan</button></div>
+        <p id="song-feedback" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+      <p id="screen-feedback" role="status"></p>
+      <footer><span>TAKE YOUR TIME</span><span>MADE OF LITTLE MOMENTS <span class="heart">♥</span></span></footer>
+    </section>
+  </main>
+  <script src="lakeside.js"></script>
+  <script src="script.js"></script>
+  <script src="wind.js"></script>
+</body>
+</html>
+
+
+

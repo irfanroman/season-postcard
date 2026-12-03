@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f1eee8;background:#111b25;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 5%,#263847 0,#111b25 65%);padding:30px 18px 42px}.page{width:min(100%,620px);margin:0 auto}.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 2px 18px;color:#b2c2c7}.brand{text-decoration:none;color:#f6d98c;display:flex;align-items:center;gap:9px;font-size:20px;line-height:.9}.brand span{font:500 9px/1.35 'DM Mono',monospace;letter-spacing:1.3px;color:#b2c2c7}.location,.sound,.eyebrow,footer,.listen,.caption,.scene-stamp{font-family:'DM Mono',monospace;letter-spacing:1px}.location{font-size:9px;color:#78919b}.sound{border:1px solid #3c5660;background:#1b2c37;border-radius:30px;color:#f6d98c;padding:8px 12px;font-size:14px;cursor:pointer}.sound span{font-size:9px;margin-left:4px}.hero{position:relative;border:4px solid #283d47;box-shadow:0 0 0 1px #59717b,0 16px 50px #050a0d99;background:#8db3c0;overflow:hidden;image-rendering:pixelated}.hero canvas{width:100%;height:auto;display:block;image-rendering:pixelated}.caption{height:34px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#09141bbd);display:flex;align-items:center;padding:8px 14px 5px;font-size:9px;color:#e4eee6;gap:8px}.live-dot{width:6px;height:6px;background:#d8cb83;box-shadow:0 0 8px #fff1a2;border-radius:50%}.caption-time{margin-left:auto}.scene-stamp{position:absolute;top:12px;right:12px;background:#142630a6;color:#fff1c2;padding:8px 10px;font-size:9px;display:flex;gap:7px;align-items:center;border:1px solid #e9f2e526}.scene-stamp span:first-child{font-size:15px}.content{padding:30px 4px 0}.intro{display:flex;justify-content:space-between;align-items:flex-end}.eyebrow{color:#839ca2;font-size:9px;margin:0 0 9px}.intro h1{font-size:clamp(25px,6vw,37px);letter-spacing:-1.5px;font-weight:500;margin:0;color:#f2eee3}.description{font-size:13px;color:#9db0b5;margin:8px 0 0}.season-index{font:500 12px 'DM Mono',monospace;color:#f5d58b;padding-bottom:2px}.season-index i{font-style:normal;color:#657c83}.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:25px 0 22px}.season{color:#9aafb2;border:1px solid #30444c;background:#192831;padding:11px 12px 10px;text-align:left;position:relative;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;min-width:0}.season:hover{transform:translateY(-3px);border-color:#758f8d}.season.active{background:#26383c;border-color:#e3c982;color:#f2e8cb}.season-icon{display:block;font-size:18px;color:var(--accent);height:24px}.season-name{font-size:14px;display:block;font-weight:600}.season-en{display:block;font:9px 'DM Mono',monospace;letter-spacing:1px;margin-top:3px;opacity:.65}.swatch{height:3px;position:absolute;bottom:0;left:0;width:0;background:var(--accent);transition:width .3s}.active .swatch{width:100%}.track{border-top:1px solid #31444a;border-bottom:1px solid #31444a;display:flex;align-items:center;padding:15px 2px;gap:13px}.vinyl{width:43px;height:43px;flex:none;border-radius:50%;background:repeating-radial-gradient(circle,#182229 0 2px,#303c3c 3px 4px);display:grid;place-items:center;color:#e7cc88;font-size:13px;position:relative}.vinyl:before{content:'';position:absolute;width:8px;height:8px;background:#e4c987;border-radius:50%}.vinyl span{position:relative;z-index:1;font-size:0}.vinyl.playing{animation:spin 3s linear infinite}.track-info{min-width:0}.track-info .eyebrow{margin-bottom:4px;font-size:8px}.track-info strong{display:block;font-size:14px;font-weight:500;color:#f0eadb}.track-info>span{display:block;font-size:11px;color:#81999e;margin-top:3px}.listen{margin-left:auto;color:#efdaa1;font-size:9px;text-decoration:none;white-space:nowrap;padding:8px 0 8px 8px}.listen span{font-size:14px;margin-left:5px}footer{display:flex;justify-content:space-between;padding:19px 1px 0;color:#71868c;font-size:8px;letter-spacing:1.2px}.heart{color:#db9280;margin-left:4px}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:480px){body{padding:18px 12px 30px}.location{font-size:7px}.sound{padding:7px 9px}.content{padding-top:24px}.seasons{gap:6px}.season{padding:9px 8px}.season-name{font-size:13px}.season-en{font-size:8px}.description{font-size:12px}.track{gap:10px}.listen{font-size:8px}footer{font-size:7px}}
+
+.spotify-panel { padding-top: 18px; }
+.spotify-panel iframe { display: block; border: 0; border-radius: 12px; background: #202c32; }
+.music-hint { margin: 9px 2px 0; color: #9db0b5; font-size: 11px; line-height: 1.6; }
+button:focus-visible, a:focus-visible, iframe:focus-visible { outline: 2px solid #f1cd76; outline-offset: 4px; }
+
+/* Pixel typography and stepped borders across the site's own controls. */
+:root { font-family: 'Pixelify Sans', 'Courier New', monospace; }
+body { background: #14222b; }
+.page { width: min(100%, 700px); }
+.brand span, .location, .sound, .eyebrow, footer, .listen, .caption,
+.scene-stamp, .season-en, .season-index { font-family: 'Pixelify Sans', 'Courier New', monospace; }
+.brand span { font-size: 12px; }
+.location { font-size: 11px; }
+.sound { border-radius: 0; border: 2px solid #536970; box-shadow: 3px 3px 0 #09131b; }
+.sound span { font-size: 12px; }
+.hero { border: 4px solid #61777c; box-shadow: 5px 5px 0 #080f17; }
+.scene-title { position: absolute; left: 6%; top: 34%; width: 72%; pointer-events: none; color: #fff6df; text-shadow: 2px 2px 0 #243644, -1px -1px 0 #243644; }
+.scene-title h1 { font: 500 clamp(22px, 5.4vw, 36px)/1.1 'Pixelify Sans', 'Courier New', monospace; margin: 0; max-width: 320px; letter-spacing: 0; }
+.scene-title p { font-size: clamp(11px, 2.4vw, 15px); line-height: 1.35; max-width: 280px; margin: 10px 0 0; }
+.scene-stamp { font-size: 11px; border: 2px solid #b8c7c866; }
+.caption { font-size: 11px; }
+.live-dot { border-radius: 0; box-shadow: none; }
+.wind-control { position: absolute; left: 12px; top: 12px; padding: 7px 9px; font: 13px 'Pixelify Sans', monospace; color: #f2e5c7; background: #142630ce; border: 2px solid #b8c7c866; cursor: pointer; }
+.content { padding-top: 8px; }
+.season { font-family: inherit; border-width: 2px; box-shadow: 3px 3px 0 #09131b; }
+.season:hover { transform: translateY(-2px); }
+.season:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #09131b; }
+.season-name { font-size: 20px; font-weight: 400; }
+.season-en { font-size: 11px; }
+.eyebrow { font-size: 11px; }
+.track-info .eyebrow { font-size: 10px; }
+.track-info strong { font-size: 19px; }
+.track-info > span { font-size: 14px; }
+.vinyl { border-radius: 0; background: #273d42; border: 3px solid #80968d; box-shadow: 3px 3px 0 #09131b; }
+.vinyl:before { display: none; }
+.vinyl span { font-size: 24px; }
+.listen { font-size: 12px; }
+.spotify-panel { border: 2px solid #3e555c; padding: 8px; margin-top: 18px; box-shadow: 4px 4px 0 #09131b; }
+.spotify-panel iframe { border-radius: 0; }
+.music-hint { font-size: 13px; }
+footer { font-size: 10px; }
+@media (max-width: 480px) {
+  .location { display: none; }
+  .scene-title { top: 33%; width: 72%; }
+  .scene-title h1 { max-width: 230px; }
+  .scene-title p { max-width: 200px; margin-top: 6px; }
+  .scene-stamp, .caption { font-size: 9px; }
+  .wind-control { font-size: 11px; padding: 6px; }
+  .season-name { font-size: 17px; }
+  footer { font-size: 8px; }
+}
+
+/* The landscape fills the viewport; music opens as a compact overlay. */
+/* Native scrolling keeps wheel, touch, keyboard and thumb dragging available. */
+#music-drawer {
+  scrollbar-color: #b6c49b #10202a;
+  scrollbar-width: auto;
+  scrollbar-gutter: stable;
+}
+@supports selector(::-webkit-scrollbar) {
+  #music-drawer { scrollbar-color: auto; }
+  #music-drawer::-webkit-scrollbar { width: 14px; height: 14px; }
+  #music-drawer::-webkit-scrollbar-track {
+    background: repeating-linear-gradient(0deg, #10202a 0 4px, #1b3039 4px 8px);
+    border-left: 2px solid #40575b;
+    border-radius: 0;
+  }
+  #music-drawer::-webkit-scrollbar-thumb {
+    background: #9cab8a;
+    border: 2px solid #10202a;
+    border-radius: 0;
+    box-shadow: inset 2px 2px #d4ddbd, inset -2px -2px #566d60;
+    min-height: 32px;
+  }
+  #music-drawer::-webkit-scrollbar-thumb:hover { background: #c3ce9e; }
+  #music-drawer::-webkit-scrollbar-thumb:active { background: #e5cf8d; }
+  #music-drawer::-webkit-scrollbar-corner { background: #10202a; }
+}
+body { padding: 0; overflow: hidden; }
+.page { width: 100%; height: 100vh; height: 100dvh; }
+.hero { position: fixed; inset: 0; border: 0; box-shadow: none; }
+.hero canvas { width: 100%; height: 100%; object-fit: cover; object-position: 64% center; }
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 3; height: auto; gap: 12px; padding: 18px 24px; background: linear-gradient(#10202cbd, transparent); }
+.brand { margin-right: auto; }
+.location { display: none; }
+.scene-title { top: 34%; left: 7%; width: 65%; }
+.scene-title h1 { font-size: clamp(28px, 4vw, 52px); max-width: 460px; }
+.scene-title p { max-width: 350px; font-size: clamp(13px, 1.6vw, 19px); }
+.wind-control { top: 82px; left: 24px; }
+.scene-stamp { top: 82px; right: 24px; }
+.caption { bottom: 130px; padding-left: 24px; padding-right: 24px; background: none; text-shadow: 1px 1px #14222b; }
+.content { padding: 0; }
+.seasons { position: fixed; z-index: 2; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 32px)); margin: 0; }
+.season { background: #182b32ed; }
+.season.active { background: #33474af5; }
+#music-drawer { position: fixed; z-index: 5; right: 24px; top: 76px; width: min(420px, calc(100% - 32px)); max-height: calc(100dvh - 96px); overflow-y: auto; padding: 16px; background: #162832f5; border: 3px solid #829790; box-shadow: 6px 6px #09131b; }
+[hidden] { display: none !important; }
+#close-music { display: block; margin-left: auto; }
+.track { margin-top: 12px; }
+.spotify-panel { box-shadow: none; }
+#song-form { margin-top: 20px; }
+#song-form label { display: block; font-size: 18px; margin-bottom: 8px; }
+#song-url { width: 100%; min-width: 0; padding: 12px; background: #0e1c24; color: #f1eee8; border: 2px solid #688187; border-radius: 0; font: 16px 'Pixelify Sans', monospace; }
+.song-actions { display: flex; gap: 10px; margin-top: 12px; }
+.pixel-button { padding: 9px 12px; font: 16px 'Pixelify Sans', monospace; border: 2px solid #879b8e; background: #2a4146; color: #f1dfb1; cursor: pointer; box-shadow: 3px 3px #09131b; }
+#song-feedback { color: #f1dfb1; font-size: 14px; line-height: 1.4; }
+#screen-feedback { position: fixed; top: 120px; right: 24px; color: #fff1d4; background: #162832; z-index: 4; }
+#screen-feedback:empty { display: none; }
+footer { display: none; }
+@media(max-width: 480px) {
+  .top { padding: 14px 16px; gap: 8px; }
+  .brand span { font-size: 10px; }
+  .sound { padding: 7px; }
+  .sound span { font-size: 10px; }
+  .wind-control { left: 16px; }
+  .scene-stamp { right: 16px; }
+  #music-drawer { right: 16px; }
+  .scene-title { left: 7%; top: 32%; }
+}
+@media(max-height: 500px) and (min-width: 600px) {
+  .scene-title { top: 32%; }
+  .scene-title h1 { font-size: 26px; }
+  .season { padding: 5px 10px; }
+  .season-icon, .season-en { display: none; }
+  .caption { bottom: 66px; }
+}
+
+.storage-link { display: block; margin-top: 12px; color: #f1dfb1; }
+.pixel-button:disabled { opacity: .5; cursor: wait; }
+@media (max-width: 600px) {
+  .top { padding: max(12px, env(safe-area-inset-top)) 12px 12px; gap: 8px; }
+  .brand { gap: 6px; }
+  .brand span { font-size: 9px; }
+  .sound { min-height: 42px; padding: 8px; }
+  .sound span { font-size: 10px; }
+  .scene-title { top: 35%; left: 6%; width: 82%; }
+  .scene-title h1 { font-size: clamp(24px, 8vw, 38px); max-width: 100%; }
+  .scene-title p { font-size: clamp(12px, 4vw, 16px); max-width: 82%; }
+  .wind-control { top: auto; bottom: 112px; left: 12px; min-height: 40px; }
+  .scene-stamp { top: 78px; right: 12px; max-width: 48%; padding: 6px; }
+  .caption { bottom: 166px; padding: 6px 12px; font-size: 9px; }
+  .seasons { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100% - 24px); gap: 6px; }
+  .season { min-height: 76px; padding: 8px 5px; text-align: center; box-shadow: 2px 2px #09131b; }
+  .season-icon { height: 21px; font-size: 16px; }
+  .season-name { font-size: clamp(14px, 4.7vw, 18px); }
+  .season-en { font-size: 9px; letter-spacing: .4px; }
+  #music-drawer { top: auto; right: 12px; bottom: max(100px, calc(env(safe-area-inset-bottom) + 88px)); width: calc(100% - 24px); max-height: min(68dvh, 560px); padding: 12px; }
+  #song-form label { font-size: 16px; }
+  .song-actions { flex-wrap: wrap; }
+  .pixel-button { min-height: 42px; }
+  #screen-feedback { top: 130px; left: 12px; right: 12px; }
+}
+@media (max-width: 360px) {
+  .sound { padding: 6px; }
+  .season { padding-inline: 3px; }
+  .season-en { font-size: 8px; }
+  .scene-stamp { font-size: 8px; }
+}
+.mobile-season-picker { display: none; }
+@media (max-width: 600px) {
+  .seasons { display: none; }
+  .mobile-season-picker {
+    position: fixed;
+    z-index: 2;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: #c6d4c3;
+    background: #182b32f2;
+    border: 2px solid #829790;
+    box-shadow: 4px 4px #09131b;
+    font: 13px 'Pixelify Sans', monospace;
+  }
+  .mobile-season-picker select {
+    width: 100%;
+    min-height: 42px;
+    padding: 6px 10px;
+    appearance: none;
+    color: #f1dfb1;
+    background: #263b40;
+    border: 2px solid #617a79;
+    border-radius: 0;
+    font: 18px 'Pixelify Sans', monospace;
+  }
+  #music-drawer { bottom: max(88px, calc(env(safe-area-inset-bottom) + 78px)); }
+}
+@media (min-width: 601px) {
+  .seasons { left: 24px; bottom: 50%; transform: translateY(50%); width: 88px; grid-template-columns: 1fr; gap: 10px; transition: opacity .45s ease, transform .45s ease; }
+  .season { min-height: 68px; padding: 8px 6px; text-align: center; }
+  .season-name { font-size: 16px; }
+  .season-en { font-size: 9px; }
+  .seasons.idle { opacity: 0; transform: translate(-16px, 50%); pointer-events: none; }
+  .seasons.idle:focus-within, .seasons.idle:hover { opacity: 1; transform: translateY(50%); pointer-events: auto; }
+}
+@media (max-width: 600px) {
+  .mobile-season-picker { top: 50%; bottom: auto; left: max(10px, env(safe-area-inset-left)); right: auto; width: min(142px, 35vw); transform: translateY(-50%); grid-template-columns: 1fr; gap: 6px; padding: 8px; }
+  .mobile-season-picker > span { font-size: 10px; }
+  .mobile-season-picker select { grid-column: 1; font-size: 16px; }
+  #music-drawer { bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+@media (min-width: 601px) {
+  .season-toggle { position: fixed; z-index: 3; top: 92px; left: 24px; }
+  .seasons { top: 142px; bottom: auto; left: 24px; transform: translateX(-16px); opacity: 0; pointer-events: none; width: 88px; }
+  .seasons.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+  .seasons.idle { opacity: 0; transform: translateX(-16px); pointer-events: none; }
+}
+@media (max-width: 600px) {
+  .season-toggle { position: fixed; z-index: 3; left: 12px; top: 50%; transform: translateY(-50%); min-height: 42px; }
+  .seasons { position: fixed; top: 50%; bottom: auto; left: 12px; right: auto; width: min(120px, 34vw); grid-template-columns: 1fr; transform: translateX(-140%); opacity: 0; pointer-events: none; margin: 0; }
+  .seasons.open { transform: translateY(-50%); opacity: 1; pointer-events: auto; }
+  .season { min-height: 48px; padding: 6px; text-align: left; }
+  .season-icon { display: inline-block; height: auto; margin-right: 5px; }
+  .season-en { display: none; }
+  .mobile-season-picker { display: none !important; }
+}
+/* Final layout: fixed season rail on desktop, modal chooser on phones. */
+@media (min-width: 601px) {
+  .season-toggle { display: none; }
+  .seasons { position: fixed; top: 50%; bottom: auto; left: 20px; right: auto; width: 86px; transform: translateY(-50%); opacity: 1; pointer-events: auto; display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
+  .season { width: 100%; min-height: 62px; padding: 6px 3px; text-align: center; }
+  .season-name { font-size: 15px; }
+  .season-en { font-size: 8px; }
+  .seasons.idle { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
+}
+@media (max-width: 600px) {
+  .season-toggle { top: auto; left: 12px; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; }
+  .seasons { position: fixed; top: 50%; left: 50%; right: auto; bottom: auto; width: min(340px, calc(100vw - 36px)); transform: translate(-50%, -46%) scale(.97); opacity: 0; pointer-events: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 18px; background: #142630f7; border: 3px solid #829790; box-shadow: 6px 6px #09131b; transition: opacity .16s, transform .16s; }
+  .seasons.open { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+  .season { min-height: 72px; text-align: center; padding: 8px; }
+  .season-icon { display: block; height: 23px; margin: 0; }
+  .season-en { display: block; }
+  .mobile-season-picker { display: none !important; }
+}
+@media (min-width: 601px) {
+  .scene-title { left: clamp(150px, 19vw, 250px); width: min(62vw, 760px); }
+  .scene-title h1 { max-width: 720px; }
+  .scene-title p { max-width: 580px; }
+}
+@media (min-width: 601px) {
+  .scene-title { left: 7%; top: 34%; width: 65%; }
+  .scene-title h1 { max-width: 460px; }
+  .scene-title p { max-width: 350px; }
+  .season-toggle { display: block; position: fixed; z-index: 4; left: 24px; top: 86px; }
+  .seasons { position: fixed; z-index: 4; top: 140px; left: 24px; right: auto; bottom: auto; width: 190px; transform: translateX(-12px); opacity: 0; pointer-events: none; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 12px; background: #142630f7; border: 2px solid #829790; box-shadow: 4px 4px #09131b; transition: opacity .16s, transform .16s; }
+  .seasons.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+  .seasons.idle { opacity: 0; pointer-events: none; }
+  .season { min-height: 60px; padding: 6px; text-align: center; }
+}
+@media (min-width: 601px) {
+  .season-toggle { left: auto; right: 24px; top: 76px; }
+  .seasons { left: auto; right: 24px; top: 130px; }
+}
+@media (min-width: 601px) {
+  .season-toggle { top: auto; right: auto; left: 24px; bottom: 24px; }
+  .seasons { top: auto; right: auto; left: 24px; bottom: 82px; }
+}
