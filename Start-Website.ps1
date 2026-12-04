@@ -1,8 +1,15 @@
 $ErrorActionPreference = 'Stop'
 $siteUrl = 'http://127.0.0.1:4173'
-try {
-    $null = Invoke-WebRequest -Uri "$siteUrl/api/music" -UseBasicParsing
-} catch {
-    Start-Process -FilePath 'node' -ArgumentList 'server.cjs' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+
+# Restart existing server on port 4173 so latest files & routes are always active
+$existing = Get-NetTCPConnection -LocalPort 4173 -State Listen -ErrorAction SilentlyContinue
+if ($existing) {
+    foreach ($conn in $existing) {
+        Stop-Process -Id $conn.OwningProcess -Force -ErrorAction SilentlyContinue
+    }
+    Start-Sleep -Milliseconds 300
 }
-Write-Host "Buka $siteUrl di browser. Lagu disimpan di saved-music.json."
+
+Start-Process -FilePath 'node' -ArgumentList 'server.cjs' -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
+Start-Sleep -Milliseconds 400
+Write-Host "Server diperbarui! Buka $siteUrl di browser."

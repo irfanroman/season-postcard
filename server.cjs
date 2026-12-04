@@ -2,93 +2,65 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const port = 4173;
-const origin = 'http://127.0.0.1:' + port;
-const dataFile = path.join(__dirname, 'saved-music.json');
-const seasons = ['summer', 'autumn', 'spring', 'winter'];
-const assets = {
-  '/': ['index.html', 'text/html'],
-  '/index.html': ['index.html', 'text/html'],
-  '/script.js': ['script.js', 'text/javascript'],
-  '/lakeside.js': ['lakeside.js', 'text/javascript'],
-  '/wind.js': ['wind.js', 'text/javascript'],
-  '/style.css': ['style.css', 'text/css']
+const port = Number(process.env.PORT) || 4173;
+const mimeTypes = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon'
 };
 
-function readChoices() {
-  try {
-    return JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return {};
-    throw error;
-  }
-}
+const rootDir = path.resolve(__dirname);
 
-function reply(response, status, value) {
-  response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
-  response.end(JSON.stringify(value));
-}
-
-const server = http.createServer(async (request, response) => {
-  if (request.headers.host !== '127.0.0.1:' + port) {
-    reply(response, 403, { error: 'Use ' + origin });
+const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Method not allowed');
     return;
   }
-  const pathname = new URL(request.url, origin).pathname;
+
+  let pathname = '/';
   try {
-    if (pathname === '/api/music') {
-      if (request.method === 'GET') {
-        reply(response, 200, readChoices());
-        return;
-      }
-      if (request.method !== 'PATCH' || request.headers.origin !== origin ||
-          request.headers['content-type'] !== 'application/json') {
-        reply(response, 403, { error: 'Request not permitted' });
-        return;
-      }
-      let body = '';
-      for await (const chunk of request) {
-        body += chunk;
-        if (body.length > 1024) {
-          reply(response, 413, { error: 'Request too large' });
-          return;
-        }
-      }
-      let change;
-      try { change = JSON.parse(body); } catch {
-        reply(response, 400, { error: 'Invalid JSON' });
-        return;
-      }
-      if (!seasons.includes(change?.season) ||
-          !(change.track === null || typeof change.track === 'string' && /^[a-zA-Z0-9]{22}$/.test(change.track))) {
-        reply(response, 400, { error: 'Invalid season or track' });
-        return;
-      }
-      // Read, merge and atomically replace synchronously to avoid lost updates
-      // when two browser sessions save different seasons at the same time.
-      const choices = readChoices();
-      if (change.track === null) delete choices[change.season];
-      else choices[change.season] = change.track;
-      fs.writeFileSync(dataFile + '.tmp', JSON.stringify(choices, null, 2));
-      fs.renameSync(dataFile + '.tmp', dataFile);
-      reply(response, 200, choices);
-      return;
-    }
-    const asset = assets[pathname];
-    if (!asset || request.method !== 'GET') {
-      reply(response, 404, { error: 'Not found' });
-      return;
-    }
-    response.writeHead(200, { 'Content-Type': asset[1] + '; charset=utf-8', 'Cache-Control': 'no-store' });
-    response.end(fs.readFileSync(path.join(__dirname, asset[0])));
-  } catch (error) {
-    console.error(error.message);
-    if (!response.headersSent) reply(response, 500, { error: 'Cannot read or save music' });
-    else response.end();
+    pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1:' + port).pathname);
+  } catch {
+    res.writeHead(400);
+    res.end('Bad request');
+    return;
+  }
+
+  const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const fullPath = path.resolve(rootDir, relPath);
+  const ext = path.extname(fullPath).toLowerCase();
+
+  if (!fullPath.startsWith(rootDir + path.sep) || !mimeTypes[ext] || relPath.startsWith('.')) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+    return;
+  }
+
+  try {
+    const stat = fs.statSync(fullPath);
+    if (!stat.isFile()) throw new Error('Not a file');
+    const body = fs.readFileSync(fullPath);
+    res.writeHead(200, {
+      'Content-Type': mimeTypes[ext],
+      'Cache-Control': 'no-store'
+    });
+    if (req.method === 'HEAD') res.end();
+    else res.end(body);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
   }
 });
-server.listen(port, '127.0.0.1', () => console.log('Seasonal Postcard: ' + origin));
-server.on('error', error => {
-  console.error(error.message);
+
+server.listen(port, '127.0.0.1', () => {
+  console.log('Seasonal Postcard siap di http://127.0.0.1:' + port);
+});
+server.on('error', err => {
+  console.error(err.message);
   process.exitCode = 1;
 });
