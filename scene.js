@@ -525,7 +525,7 @@ const PostcardScene = (() => {
 
   // --- FOUR SEASONAL HUMAN STORY VIGNETTES ---
 
-  // 1. SUMMER: Angler relaxing in a drifting wooden boat on the lake (child on swing drawn with swing!)
+  // 1. SUMMER: Angler relaxing in a drifting wooden boat on the lake
   function renderSummerBoatAngler(time, weight, pal) {
     const alpha = smoothstep(0.06, 0.28, weight);
     if (alpha <= 0.01) return;
@@ -569,76 +569,6 @@ const PostcardScene = (() => {
       blendSmoothPixel(Math.round(lerp(rodTipX, bobX, lt)), Math.round(lerp(rodTipY, bobY, lt)), 0.88, 0.92, 0.94, 0.32 * alpha, pal);
     }
     drawSmoothDisc(bobX, bobY, 0.9 * sc, 0.8 * sc, [0.92, 0.24, 0.18], alpha, pal, 0.3);
-  }
-
-  // Summer child sitting on the swing facing the lake (3D back-view with natural vertical leg-pumping!)
-  function renderSummerSwingChild(seatMidX, seatY, endLX, endRX, zSwing, swingPhase, persp, weight, time, pal) {
-    const alpha = smoothstep(0.06, 0.28, weight);
-    if (alpha <= 0.01) return;
-
-    const sc = clamp(H / 160, 0.88, 1.25) * persp;
-    // kickPhase: +1 when extending legs forward toward the lake, -1 when folding calves back under seat!
-    const kickFwd = Math.sin(swingPhase + 0.35);
-
-    // 1. Draw the two parallel vertical calves & shoes UNDERNEATH the seat plank first
-    // When kicking forward toward the lake (kickFwd > 0), legs extend away behind the plank.
-    // When folding back toward viewer (kickFwd < 0), calves & heels swing cleanly down into view!
-    const foldBack = clamp((0.35 - kickFwd) / 1.35, 0.08, 1.0);
-    for (let side = -1; side <= 1; side += 2) {
-      // Gentle playful vertical toe-wiggle (strictly UP/DOWN, never bending sideways!)
-      const playWiggle = Math.sin(time * 3.4 + (side > 0 ? 0 : Math.PI)) * 0.45 * sc;
-      const legX = seatMidX + side * 1.55 * sc;
-      const topY = seatY + 0.6 * sc;
-      const calfLen = (1.1 + foldBack * 4.2) * sc + playWiggle * foldBack;
-      const ankleY = topY + calfLen;
-
-      // Calf skin shaded softly under the plank
-      drawSmoothLimb(legX, topY, legX, ankleY, 0.85 * sc, 0.72 * sc, [0.82, 0.64, 0.50], alpha, pal, 0.18);
-      // Cute red-and-cream sneaker seen from behind/heel!
-      drawSmoothLimb(legX, ankleY - 0.2 * sc, legX, ankleY + 0.9 * sc, 0.92 * sc, 0.88 * sc, [0.84, 0.26, 0.22], alpha, pal, 0.22);
-      if (foldBack > 0.45) {
-        // Cream shoe sole peeking when folded back toward the camera!
-        drawSmoothDisc(legX, ankleY + 0.85 * sc, 0.82 * sc, 0.55 * sc, [0.92, 0.88, 0.80], alpha, pal, 0.15);
-      }
-    }
-
-    // 2. Seated Hips & Back of Torso (leaning naturally forward/back with the 3D swing!)
-    const leanY = zSwing * 1.1 * sc;
-    const hipX = seatMidX;
-    const hipY = seatY - 1.1 * sc;
-    const shX = seatMidX;
-    const shY = hipY - 5.8 * sc + leanY;
-    const hdX = shX;
-    const hdY = shY - 2.5 * sc + leanY * 0.35;
-
-    // Warm cream summer tee + denim-blue overalls back & crossed straps
-    drawSmoothLimb(shX, shY + 0.6 * sc, hipX, hipY, 2.2 * sc, 2.1 * sc, [0.95, 0.90, 0.78], alpha, pal, 0.34);
-    drawSmoothLimb(shX, shY + 2.4 * sc, hipX, hipY + 0.3 * sc, 2.05 * sc, 2.15 * sc, [0.22, 0.46, 0.60], alpha, pal, 0.28);
-    // Overall straps on back
-    drawSmoothLimb(shX - 1.1 * sc, shY + 0.6 * sc, hipX - 0.9 * sc, shY + 2.8 * sc, 0.48 * sc, 0.48 * sc, [0.22, 0.46, 0.60], alpha, pal);
-    drawSmoothLimb(shX + 1.1 * sc, shY + 0.6 * sc, hipX + 0.9 * sc, shY + 2.8 * sc, 0.48 * sc, 0.48 * sc, [0.22, 0.46, 0.60], alpha, pal);
-
-    // 3. Natural relaxed arms sloping gently down from shoulders to grip the cozy nearby ropes!
-    const gripY = seatY - 3.6 * sc;
-    const elbLY = shY + 2.5 * sc, elbLX = lerp(shX - 2.1 * sc, endLX, 0.55);
-    const elbRY = shY + 2.5 * sc, elbRX = lerp(shX + 2.1 * sc, endRX, 0.55);
-    // Short sleeves
-    drawSmoothLimb(shX - 1.8 * sc, shY + 0.8 * sc, elbLX, elbLY - 0.4 * sc, 0.95 * sc, 0.88 * sc, [0.95, 0.90, 0.78], alpha, pal);
-    drawSmoothLimb(shX + 1.8 * sc, shY + 0.8 * sc, elbRX, elbRY - 0.4 * sc, 0.95 * sc, 0.88 * sc, [0.95, 0.90, 0.78], alpha, pal);
-    // Forearms & hands holding the ropes
-    drawSmoothLimb(elbLX, elbLY, endLX + 0.2, gripY, 0.76 * sc, 0.68 * sc, [0.90, 0.72, 0.57], alpha, pal);
-    drawSmoothLimb(elbRX, elbRY, endRX - 0.2, gripY, 0.76 * sc, 0.68 * sc, [0.90, 0.72, 0.57], alpha, pal);
-
-    // 4. Back of Head, Dark Hair & Sunlit Straw Hat with fluttering red ribbons!
-    drawSmoothDisc(hdX, hdY, 2.05 * sc, 2.05 * sc, [0.22, 0.15, 0.12], alpha, pal, 0.24);
-    // Wide oval straw hat brim tilting slightly with swing angle
-    const brimTilt = zSwing * 0.55 * sc;
-    drawSmoothDisc(hdX, hdY - 0.5 * sc + brimTilt, 3.6 * sc, 1.45 * sc, [0.94, 0.80, 0.42], alpha, pal, 0.46);
-    drawSmoothDisc(hdX, hdY - 1.3 * sc + brimTilt * 0.7, 2.1 * sc, 1.15 * sc, [0.91, 0.75, 0.37], alpha, pal, 0.48);
-    // Red hat band & two little fluttering ribbon tails
-    drawSmoothLimb(hdX - 1.8 * sc, hdY - 0.7 * sc + brimTilt, hdX + 1.8 * sc, hdY - 0.7 * sc + brimTilt, 0.42 * sc, 0.42 * sc, [0.85, 0.22, 0.19], alpha, pal);
-    const ribSway = Math.sin(time * 4.8) * 0.75 * sc;
-    drawSmoothLimb(hdX + 0.3 * sc, hdY - 0.5 * sc + brimTilt, hdX + 1.6 * sc + ribSway, hdY + 1.5 * sc, 0.42 * sc, 0.32 * sc, [0.86, 0.24, 0.20], alpha, pal);
   }
 
   // 2. AUTUMN: Cozy reader leaning against tree trunk with turning book pages & hot tea steam + slow walker
@@ -721,83 +651,6 @@ const PostcardScene = (() => {
         coatCol: [0.46, 0.24, 0.18], legCol: [0.18, 0.18, 0.22],
         scarfCol: [0.84, 0.56, 0.22], time, alpha
       }, pal);
-    }
-  }
-
-  // 3. WINTER: Two bundled-up companions strolling & pausing with a REAL glowing warm amber lantern!
-  function renderWinterLanternScene(time, weight, pal) {
-    const alpha = smoothstep(0.06, 0.28, weight);
-    if (alpha <= 0.01) return;
-
-    const sc = clamp(H / 160, 0.88, 1.24);
-    const loopT = (time * 0.032) % 1; // ~31s peaceful winter story loop
-    let leadX, walkAmt, dir = 1;
-    if (loopT < 0.40) {
-      const p = loopT / 0.40;
-      leadX = lerp(-W * 0.06, W * 0.42, p);
-      walkAmt = 1.0 - smoothstep(0.86, 1.0, p);
-    } else if (loopT < 0.64) {
-      // Pausing together in the snow looking at the swing & twilight lake!
-      leadX = W * 0.42;
-      walkAmt = 0.0;
-    } else {
-      const p = (loopT - 0.64) / 0.36;
-      leadX = lerp(W * 0.42, -W * 0.08, p);
-      dir = -1;
-      walkAmt = smoothstep(0.0, 0.15, p);
-    }
-
-    if (leadX < -18 || leadX > W + 18) return;
-
-    const compX = leadX - dir * 8.5 * sc;
-    const leadY = shoreLine[clamp(Math.round(leadX), 0, W - 1)] + 8.0 * sc;
-    const compY = shoreLine[clamp(Math.round(compX), 0, W - 1)] + 9.2 * sc;
-
-    // Pre-illuminate the surrounding snow & air with the warm golden lantern light!
-    const estLanternX = leadX + dir * 4.8 * sc;
-    const estLanternY = leadY - 11.2 * sc;
-    addWarmPointLight(estLanternX, estLanternY + 4 * sc, 26 * sc, 1.0, 0.64, 0.22, 0.34 * alpha);
-
-    // Taller figure holding the warm lantern
-    const leadPose = drawArticulatedWalker({
-      x: leadX, groundY: leadY, scale: sc * 1.02, dir,
-      walkPhase: time * 3.9, walkAmount: walkAmt,
-      coatCol: [0.20, 0.32, 0.46], legCol: [0.14, 0.17, 0.24],
-      hatCol: [0.68, 0.26, 0.24], scarfCol: [0.84, 0.68, 0.42],
-      lantern: true, time, alpha
-    }, pal);
-
-    // Smaller companion walking alongside in warm berry-cream winter parka
-    const compPose = drawArticulatedWalker({
-      x: compX, groundY: compY, scale: sc * 0.82, dir,
-      walkPhase: time * 4.4 + 0.8, walkAmount: walkAmt,
-      coatCol: [0.64, 0.28, 0.30], legCol: [0.16, 0.19, 0.26],
-      hatCol: [0.88, 0.82, 0.70], scarfCol: [0.88, 0.84, 0.76],
-      time, alpha
-    }, pal);
-
-    // Swinging warm brass lantern & glowing flame core!
-    if (leadPose) {
-      const sway = Math.sin(time * 2.8) * (0.4 + walkAmt * 0.8) * sc;
-      const lx = leadPose.handX + sway;
-      const ly = leadPose.handY + 2.6 * sc;
-      drawSmoothLimb(leadPose.handX, leadPose.handY, lx, ly - 1.0 * sc, 0.38 * sc, 0.38 * sc, [0.32, 0.26, 0.20], alpha, pal);
-      drawSmoothDisc(lx, ly, 1.35 * sc, 1.65 * sc, [1.0, 0.78, 0.32], alpha, pal, 0.5);
-      drawSmoothDisc(lx, ly, 0.85 * sc, 1.0 * sc, [1.0, 0.96, 0.80], alpha, pal, 0.6);
-      // Warm cast glow onto the characters themselves
-      addWarmPointLight(lx, ly, 15 * sc, 1.0, 0.68, 0.26, 0.26 * alpha);
-    }
-
-    // Soft rising puffs of warm breath mist in the cold winter air!
-    for (const [pose, offset] of [[leadPose, 0], [compPose, 1.7]]) {
-      if (!pose) continue;
-      const bAge = ((time + offset) % 3.6) / 1.6;
-      if (bAge < 1) {
-        const bx = pose.headX + dir * (2.2 + bAge * 2.8) * sc;
-        const by = pose.headY - 0.3 * sc - bAge * 3.2 * sc;
-        const bAlpha = Math.sin(bAge * Math.PI) * 0.36 * alpha;
-        drawSmoothDisc(bx, by, (0.8 + bAge * 1.1) * sc, (0.6 + bAge * 0.8) * sc, [0.88, 0.94, 1.0], bAlpha, pal, 0.2);
-      }
     }
   }
 
@@ -978,8 +831,8 @@ const PostcardScene = (() => {
     ];
 
     // Anchor cozy single-seat wooden swing cleanly on limb 1 (primary bough)
-    const swingT1 = isPortrait ? 0.435 : 0.448;
-    const swingT2 = isPortrait ? 0.515 : 0.512;
+    const swingT1 = isPortrait ? 0.425 : 0.440;
+    const swingT2 = isPortrait ? 0.525 : 0.520;
     const pA = bezierPoint(limbs[1][0], limbs[1][1], limbs[1][2], swingT1);
     const pB = bezierPoint(limbs[1][0], limbs[1][1], limbs[1][2], swingT2);
     swingAnchorL = { x: pB[0], y: pB[1] + 1 };
@@ -1895,64 +1748,66 @@ const PostcardScene = (() => {
     // Midground lake human boats (Summer angler & Spring morning rower)
     if (weights[0] > 0.05) renderSummerBoatAngler(time, weights[0], pal);
 
-    // True 3D Front-to-Back Swing Physics (swings out toward the lake & back toward the viewer!)
-    const summerRide = smoothstep(0.06, 0.35, weights[0]);
-    const swingFreq = 1.35;
-    const swingPhase = time * swingFreq;
-    const maxSwingRad = lerp(0.09, 0.34, summerRide);
-    const theta3D = Math.sin(swingPhase) * maxSwingRad + Math.sin(time * 0.47) * 0.025;
-    const zSwing = Math.sin(theta3D); // + = forward toward lake, - = backward toward camera
-    const persp = 1 - zSwing * 0.14;
-    const halfSpan = (swingAnchorR.x - swingAnchorL.x) * 0.5 * persp;
-    const anchorMidX = (swingAnchorL.x + swingAnchorR.x) * 0.5;
-    const midSeatX = anchorMidX - zSwing * 4.2 + Math.sin(time * 0.6) * 0.5;
-    const baseHangY = (swingAnchorL.y + swingAnchorR.y) * 0.5 + Math.cos(theta3D) * swingRopeLen;
-    const seatY = baseHangY - zSwing * (swingRopeLen * 0.13);
-
-    const endLX = midSeatX - halfSpan;
-    const endRX = midSeatX + halfSpan;
-    const endLY = seatY;
-    const endRY = seatY;
-
-    // Ground shadow glides forward & back across the grass with the 3D swing!
-    const baseGroundY = shoreLine[clamp(Math.round(anchorMidX), 0, W - 1)] + 5.5;
-    const shadowX = anchorMidX - zSwing * 4.2;
-    const shadowY = baseGroundY - zSwing * 4.8;
-    const plankHalfW = halfSpan + 2.8 * persp;
-    drawSmoothLimb(shadowX - plankHalfW, shadowY, shadowX + plankHalfW, shadowY, 0.95 * persp, 0.95 * persp, [0.03, 0.05, 0.07], 0.28, pal, 0);
-
-    // Draw both taut woven swing ropes
-    for (const [ax, ay, ex, ey] of [
-      [swingAnchorL.x, swingAnchorL.y, endLX, endLY],
-      [swingAnchorR.x, swingAnchorR.y, endRX, endRY]
-    ]) {
-      const steps = Math.ceil(Math.hypot(ex - ax, ey - ay));
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const knot = (i & 1) ? 0.74 : 0.56;
-        putOverlaySpritePixel(ax + (ex - ax) * t, ay + (ey - ay) * t, 0.66 * knot + 0.14, 0.56 * knot + 0.12, 0.40 * knot + 0.09, 0.94, pal);
+    // Empty swing in every season. Slow gusts change the arc without resetting
+    // its phase during season transitions; a smaller lateral sway follows the breeze.
+    {
+      const swingAlpha = 1;
+      const gust = 0.5 + 0.5 * Math.sin(time * 0.23 + 0.8);
+      const swingPhase = time * 1.20 + Math.sin(time * 0.19) * 0.10;
+      const maxSwingRad = 0.12 + gust * 0.085;
+      const theta3D = Math.sin(swingPhase) * maxSwingRad;
+      const sidewaysAngle = Math.sin(time * 0.91 + 0.7) * (0.018 + gust * 0.018);
+      const sidewaysDrift = Math.sin(sidewaysAngle) * swingRopeLen;
+      const zSwing = Math.sin(theta3D); // + = forward toward lake, - = backward toward camera
+      const persp = 1 - zSwing * 0.14;
+      const halfSpan = (swingAnchorR.x - swingAnchorL.x) * 0.5 * persp;
+      const anchorMidX = (swingAnchorL.x + swingAnchorR.x) * 0.5;
+      const midSeatX = anchorMidX - zSwing * 4.2 + sidewaysDrift;
+      const baseHangY = (swingAnchorL.y + swingAnchorR.y) * 0.5 + Math.cos(theta3D) * Math.cos(sidewaysAngle) * swingRopeLen;
+      const seatY = baseHangY - zSwing * (swingRopeLen * 0.13);
+  
+      const endLX = midSeatX - halfSpan;
+      const endRX = midSeatX + halfSpan;
+      const endLY = seatY;
+      const endRY = seatY;
+  
+      // Ground shadow glides forward & back across the grass with the 3D swing!
+      const baseGroundY = shoreLine[clamp(Math.round(anchorMidX), 0, W - 1)] + 5.5;
+      const shadowX = midSeatX;
+      const shadowY = baseGroundY - zSwing * 4.8;
+      const plankHalfW = halfSpan + 3.4 * persp;
+      drawSmoothLimb(shadowX - plankHalfW, shadowY, shadowX + plankHalfW, shadowY, 0.95 * persp, 0.95 * persp, [0.03, 0.05, 0.07], 0.28 * swingAlpha, pal, 0);
+  
+      // Draw both taut woven swing ropes
+      for (const [ax, ay, ex, ey] of [
+        [swingAnchorL.x, swingAnchorL.y, endLX, endLY],
+        [swingAnchorR.x, swingAnchorR.y, endRX, endRY]
+      ]) {
+        const steps = Math.ceil(Math.hypot(ex - ax, ey - ay));
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const knot = (i & 1) ? 0.74 : 0.56;
+          putOverlaySpritePixel(ax + (ex - ax) * t, ay + (ey - ay) * t, 0.66 * knot + 0.14, 0.56 * knot + 0.12, 0.40 * knot + 0.09, 0.94 * swingAlpha, pal);
+        }
       }
-    }
-
-    // Draw wooden swing plank first when empty, or integrate cleanly with back-view seated child!
-    const seatLeft = Math.round(endLX - 2.6 * persp);
-    const seatRight = Math.round(endRX + 2.6 * persp);
-    for (let sx = seatLeft; sx <= seatRight; sx++) {
-      if (snow > 0.28) {
-        putOverlaySpritePixel(sx, seatY - 2, 0.92, 0.96, 1.00, clamp(snow * 1.25, 0, 0.96), pal);
+  
+      // Broader, slightly thicker wooden plank; the ropes meet its top edge.
+      const seatLeft = Math.round(endLX - 3.2 * persp);
+      const seatRight = Math.round(endRX + 3.2 * persp);
+      for (let sx = seatLeft; sx <= seatRight; sx++) {
+        if (snow > 0.28) {
+          putOverlaySpritePixel(sx, seatY - 2, 0.92, 0.96, 1.00, clamp(snow * 1.25, 0, 0.96) * swingAlpha, pal);
+        }
+        putOverlaySpritePixel(sx, seatY - 1, 0.58 + rayR * 0.22, 0.42 + rayG * 0.16, 0.26 + rayB * 0.10, swingAlpha, pal);
+        putOverlaySpritePixel(sx, seatY, 0.46, 0.32, 0.19, swingAlpha, pal);
+        putOverlaySpritePixel(sx, seatY + 1, 0.34, 0.23, 0.14, swingAlpha, pal);
+        putOverlaySpritePixel(sx, seatY + 2, 0.24, 0.16, 0.10, swingAlpha, pal);
       }
-      putOverlaySpritePixel(sx, seatY - 1, 0.58 + rayR * 0.22, 0.42 + rayG * 0.16, 0.26 + rayB * 0.10, 1.0, pal);
-      putOverlaySpritePixel(sx, seatY, 0.46, 0.32, 0.19, 1.0, pal);
-      putOverlaySpritePixel(sx, seatY + 1, 0.24, 0.16, 0.10, 1.0, pal);
-    }
-
-    if (weights[0] > 0.05) {
-      renderSummerSwingChild(midSeatX, seatY, endLX, endRX, zSwing, swingPhase, persp, weights[0], time, pal);
     }
 
     // Seasonal human vignettes on the meadow & lake!
     if (weights[1] > 0.05) renderAutumnScene(time, weights[1], pal);
-    if (weights[2] > 0.05) renderWinterLanternScene(time, weights[2], pal);
+
     if (weights[3] > 0.05) renderSpringScene(time, weights[3], pal);
 
     // Sleek Leaping Fish

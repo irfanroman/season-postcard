@@ -6,9 +6,9 @@
 (() => {
   const STORAGE_KEY = 'seasonal-postcard-sleep-prefs-v1';
   const CAPTIONS = [
-    'sore musim panas — berayun & memancing tenang di danau',
+    'sore musim panas — memancing tenang di danau',
     'senja musim gugur — buku, teh hangat & langkah pelan',
-    'hening musim dingin — lentera hangat menerangi salju',
+    'hening musim dingin — salju pelan di tepi danau',
     'embun musim semi — payung sakura & perahu dayung pagi'
   ];
 
