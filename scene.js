@@ -66,10 +66,10 @@ const PostcardScene = (() => {
       grassDark: [0.11, 0.07, 0.05],
       grassMid: [0.40, 0.24, 0.09],
       grassLit: [0.88, 0.56, 0.16],
-      leafShadow: [0.15, 0.04, 0.06],
-      leafMid: [0.62, 0.17, 0.07],
-      leafBright: [0.96, 0.45, 0.10],
-      leafRim: [1.00, 0.84, 0.26],
+      leafShadow: [0.20, 0.025, 0.05],
+      leafMid: [0.65, 0.055, 0.07],
+      leafBright: [0.96, 0.16, 0.09],
+      leafRim: [1.00, 0.43, 0.20],
       barkDark: [0.08, 0.05, 0.06],
       barkLit: [0.42, 0.24, 0.15],
       shadowTint: [0.09, 0.05, 0.16],
@@ -1041,7 +1041,7 @@ const PostcardScene = (() => {
     }
 
     // Delicate winter twigs fanning off the boughs
-    for (let i = 0; i < 82; i++) {
+    for (let i = 0; i < 120; i++) {
       const limbIdx = 1 + (i % (limbs.length - 1));
       const limb = limbs[limbIdx];
       const t = 0.14 + hash2(i, 19) * 0.82;
@@ -1066,10 +1066,44 @@ const PostcardScene = (() => {
       }
     }
 
-    // 3. Canopy Foliage Clusters with deliberate natural light-skylights so sunbeams shine clearly!
+    // Bare pendulous branchlets: connected to the boughs, with irregular forks.
+    // Leave the swing ropes clear so the twigs never read as extra suspension lines.
+    function traceTwig(p0, p1, p2) {
+      const steps = Math.ceil((Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) +
+        Math.hypot(p2[0] - p1[0], p2[1] - p1[1])) * 2);
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps;
+        const [px, py] = bezierPoint(p0, p1, p2, t);
+        const x = Math.round(px), y = Math.round(py);
+        if (x < 0 || x >= W || y < 0 || y >= H * 0.51) continue;
+        if (x > swingAnchorL.x - 5 && x < swingAnchorR.x + 5 && y > swingAnchorL.y) continue;
+        const idx = y * W + x;
+        if (!woodMask[idx]) {
+          woodMask[idx] = 2;
+          woodShade[idx] = 0.30 + (1 - t) * 0.25;
+        }
+      }
+    }
+    for (let i = 0; i < 64; i++) {
+      const limb = limbs[1 + (i % (limbs.length - 1))];
+      const start = bezierPoint(limb[0], limb[1], limb[2], 0.20 + hash2(i, 251) * 0.78);
+      const length = H * (0.055 + hash2(i, 257) * 0.16);
+      const drift = (hash2(i, 263) - 0.5) * W * 0.06;
+      const bend = [start[0] + drift, start[1] + length * 0.42];
+      const tip = [start[0] + drift * 0.5, start[1] + length];
+      traceTwig(start, bend, tip);
+      for (let fork = 0; fork < 2; fork++) {
+        const root = bezierPoint(start, bend, tip, 0.38 + fork * 0.24);
+        const side = (i + fork) % 2 ? 1 : -1;
+        traceTwig(root, [root[0] + side * W * 0.014, root[1] + length * 0.10],
+          [root[0] + side * W * 0.020, root[1] + length * (0.24 + hash2(i, 271 + fork) * 0.16)]);
+      }
+    }
+
+    // 3. Layered foliage clusters, retaining small skylights for sunbeams.
     const puffs = [];
-    for (let i = 0; i < 105; i++) {
-      const limbIdx = i < 44 ? 2 : i < 74 ? 1 : 3 + (i % (limbs.length - 3));
+    for (let i = 0; i < 145; i++) {
+      const limbIdx = i < 56 ? 2 : i < 100 ? 1 : 3 + (i % (limbs.length - 3));
       const limb = limbs[limbIdx];
       const t = Math.pow(hash2(i, 101), 0.86);
       const [lx, ly] = bezierPoint(limb[0], limb[1], limb[2], t);
@@ -1081,8 +1115,8 @@ const PostcardScene = (() => {
       puffs.push({
         x: px,
         y: py,
-        rx: W * (0.044 + hash2(i, 127) * 0.060),
-        ry: H * (0.040 + hash2(i, 131) * 0.054),
+        rx: W * (0.050 + hash2(i, 127) * 0.066),
+        ry: H * (0.047 + hash2(i, 131) * 0.060),
         var: hash2(i, 139)
       });
     }
@@ -1113,7 +1147,7 @@ const PostcardScene = (() => {
           if (dens > 0 && dens < 0.44 && microLeaf > dens * 2.1) {
             dens *= 0.18;
           }
-          canopyBase[idx] = clamp(dens * 1.28, 0, 1);
+          canopyBase[idx] = clamp(dens * 1.46, 0, 1);
           canopyVar[idx] = wSum > 0 ? clamp(vSum / wSum + (leafDetail - 0.5) * 0.35, 0, 1) : 0.5;
         }
       }
@@ -1637,16 +1671,34 @@ const PostcardScene = (() => {
           if (foliage > 0.04) {
             const rc = reflCanopy[y * W + mirrorX] * foliage;
             if (rc > 0.14) {
-              const rcMix = clamp(rc * 0.78, 0, 0.72);
-              reflR += (pal.leafMid[0] * 0.78 - reflR) * rcMix;
-              reflG += (pal.leafMid[1] * 0.78 - reflG) * rcMix;
-              reflB += (pal.leafMid[2] * 0.78 - reflB) * rcMix;
+              const mirrorY = clamp(Math.round(horizonY - (y - horizonY) * 0.88), 0, horizonY - 1);
+              const reflectedLight = canopySun[mirrorY * W + mirrorX];
+              const lightMix = reflectedLight * 0.36 * weights[0];
+              const rcMix = clamp(rc * (0.78 + weights[0] * 0.65), 0, 0.94);
+              reflR += (lerp(pal.leafMid[0] * 0.65, pal.leafBright[0], lightMix) - reflR) * rcMix;
+              reflG += (lerp(pal.leafMid[1] * 0.65, pal.leafBright[1], lightMix) - reflG) * rcMix;
+              reflB += (lerp(pal.leafMid[2] * 0.65, pal.leafBright[2], lightMix) - reflB) * rcMix;
             }
           }
 
           r += (reflR - r) * fresnel;
           g += (reflG - g) * fresnel;
           b += (reflB - b) * fresnel;
+
+          // Summer mirror: branch silhouettes break into horizontal ripples.
+          // Fade toward the far shore instead of painting a solid shape over the lake.
+          if (weights[0] > 0.01) {
+            const mirrorY = clamp(Math.round(horizonY - (y - horizonY) * 0.88 + wave * 0.65), 0, horizonY - 1);
+            const reflectedIdx = mirrorY * W + mirrorX;
+            const reflectedWood = woodMask[reflectedIdx] === 1 ? 1 : 0;
+            const reflectedLeaf = reflCanopy[y * W + mirrorX];
+            const rippleBreak = 0.72 + wave * 0.22;
+            const mirrorStrength = weights[0] * smoothstep(0.06, 0.42, waterDepth) * rippleBreak;
+            const shade = clamp((reflectedLeaf * 0.24 + reflectedWood * 0.25) * mirrorStrength, 0, 0.42);
+            r += (pal.leafShadow[0] - r) * shade;
+            g += (pal.leafShadow[1] - g) * shade;
+            b += (pal.waterDeep[2] * 0.65 - b) * shade;
+          }
 
           // Morning / sunset / winter mist ribbon hovering softly near far shore!
           if (mistAmt > 0.02 && waterDepth < 0.36) {
@@ -1808,7 +1860,7 @@ const PostcardScene = (() => {
             }
             if (weights[1] > 0.1) {
               lr += (cv - 0.5) * 0.22 * weights[1];
-              lg += (cv - 0.45) * 0.30 * weights[1];
+              lg += (cv - 0.45) * 0.12 * weights[1];
             }
 
             const alpha = smoothstep(threshold + 0.04, threshold + 0.20, dens);
